@@ -61,9 +61,11 @@ const fakeShare = () => {
 }
 
 const browser = await chromium.launch()
-const desktop = { viewport: { width: 1440, height: 1000 } }
-const wide = { viewport: { width: 1920, height: 1080 } }
-const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' }
+// Reduced motion: the background shader stays still. Each animated page is a software-rendered WebGL loop (about 8 cores in the GPU process),
+// and the checks read text, not the background.
+const desktop = { viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' as const }
+const wide = { viewport: { width: 1920, height: 1080 }, reducedMotion: 'reduce' as const }
+const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce' as const, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' }
 
 async function participant(opts = desktop) {
   const ctx: BrowserContext = await browser.newContext(opts)
