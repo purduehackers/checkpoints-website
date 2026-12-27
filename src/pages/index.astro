@@ -1,8 +1,24 @@
 ---
 import '../styles.css'
 import Hacker from '../components/Hacker'
+const title = 'Checkpoints | Hack Night demo queue by Purdue Hackers'
+const description = 'Join the Hack Night demo queue to show your project at Purdue Hackers. Sign in with your Purdue Hackers ID when a checkpoint is running.'
+const canonical = 'https://checkpoints.purduehackers.com/'
 ---
 <html lang="en" class="dark">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width" /><title>Checkpoints</title><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@600&display=swap" /></head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@600&display=swap" />
+  </head>
   <body class="bg-background text-foreground"><Hacker client:only="react" /></body>
 </html>

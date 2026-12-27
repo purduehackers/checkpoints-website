@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://checkpoints.purduehackers.com/sitemap.xml
