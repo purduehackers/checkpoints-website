@@ -1,4 +1,3 @@
-import QueueIntro from './QueueIntro'
 import { Button } from './ph/button'
 import { DitherButton } from './ph/dither-button'
 import { Input } from './ph/input'
@@ -192,16 +191,7 @@ export default function Hacker() {
     finally { setJoining(false) }
   }
 
-  if (!state) return (
-    <Shell>
-      <ConnectionBadge online={online} />
-      <div className="space-y-6">
-        <h1 className="ph-headline text-center text-4xl">Checkpoints</h1>
-        <QueueIntro />
-        <p className="flex items-center justify-center gap-3 text-xl"><Spinner className="size-5" />Loading…</p>
-      </div>
-    </Shell>
-  )
+  if (!state) return <Shell><ConnectionBadge online={online} /><p className="flex items-center justify-center gap-3 text-xl"><Spinner className="size-5" />Loading…</p></Shell>
 
   const plain = (text: string) => <h1 className="ph-headline text-center text-[36px] leading-9">{text}</h1>
   const sharing = shareState === 'sharing'
@@ -209,12 +199,8 @@ export default function Hacker() {
   const startBusy = pending > 0 || (wantReady && shareBusy)
   let showShare = false, actions
   let body, fg = '--border', green = false, top = 'pt-[155px]'
-  if (!state.session || !open) body = (
-    <div className="space-y-6">
-      {plain(!state.session ? 'No checkpoint is running.' : 'This checkpoint has ended.')}
-      <QueueIntro />
-    </div>
-  )
+  if (!state.session) body = plain('No checkpoint is running.')
+  else if (!open) body = plain('This checkpoint has ended.')
   else if (me?.status === 'removed') body = plain('You were removed from the queue.')
   else if (me?.status === 'done' && !handoff && presentedHere.current && !thanked) {
     body = (

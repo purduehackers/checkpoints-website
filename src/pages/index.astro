@@ -1,12 +1,10 @@
 ---
 import '../styles.css'
-import QueueIntro from '../components/QueueIntro'
 import Hacker from '../components/Hacker'
 const title = 'Checkpoints | Hack Night demo queue by Purdue Hackers'
 const description = 'Join the Hack Night demo queue to show your project at Purdue Hackers. Sign in with your Purdue Hackers ID when a checkpoint is running.'
 const canonical = 'https://checkpoints.purduehackers.com/'
 ---
-<!doctype html>
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
@@ -22,13 +20,5 @@ const canonical = 'https://checkpoints.purduehackers.com/'
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@600&display=swap" />
   </head>
-  <body class="bg-background text-foreground">
-    <Hacker client:only="react">
-      <main slot="fallback" class="mx-auto max-w-[538px] space-y-6 px-4 pt-[155px] text-center">
-        <h1 class="ph-headline text-4xl">Checkpoints</h1>
-        <QueueIntro />
-        <noscript>Enable JavaScript to join the live queue.</noscript>
-      </main>
-    </Hacker>
-  </body>
+  <body class="bg-background text-foreground"><Hacker client:only="react" /></body>
 </html>
